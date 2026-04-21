@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Agent - Clinical Appointment Booking</title>
+    <link rel="stylesheet" href="assets/css/style.css">    <!-- TypeScript compiled JavaScript -->
+    <script src="assets/js/app.js" type="module"></script></head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎤 Voice AI Agent</h1>
+            <p>Real-Time Multilingual Clinical Appointment Booking</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Left Column: Voice Interaction -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">🗣️</span>
+                    Voice Interaction
+                </div>
+
+                <!-- Connection Status -->
+                <div class="status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span>Disconnected</span>
+                </div>
+
+                <!-- Connection Controls -->
+                <div class="controls" style="margin-top: 15px;">
+                    <button class="btn-primary" id="connectBtn">🔌 Connect</button>
+                    <button class="btn-danger" id="disconnectBtn" disabled>🔌 Disconnect</button>
+                </div>
+
+                <!-- Language Selection -->
+                <div style="margin-top: 20px;">
+                    <label style="margin-bottom: 10px;">Select Language:</label>
+                    <div class="language-selector">
+                        <button class="lang-btn active" data-lang="en">English</button>
+                        <button class="lang-btn" data-lang="es">Español</button>
+                        <button class="lang-btn" data-lang="fr">Français</button>
+                        <button class="lang-btn" data-lang="de">Deutsch</button>
+                        <button class="lang-btn" data-lang="pt">Português</button>
+                        <button class="lang-btn" data-lang="hi">हिंदी</button>
+                        <button class="lang-btn" data-lang="ta">தமிழ்</button>
+                        <button class="lang-btn" data-lang="it">Italiano</button>
+                    </div>
+                </div>
+
+                <!-- Recording Status -->
+                <div id="recordingStatus" style="margin-top: 15px;"></div>
+
+                <!-- Voice Controls -->
+                <div class="controls" style="margin-top: 15px;">
+                    <button class="btn-success" id="recordBtn" disabled>
+                        🎤 Start Recording
+                    </button>
+                    <button class="btn-warning" id="stopBtn" disabled>
+                        ⏹️ Stop Recording
+                    </button>
+                </div>
+
+                <!-- Response Display -->
+                <div style="margin-top: 20px;">
+                    <label>AI Response:</label>
+                    <div class="response-box" id="responseBox">
+                        <p style="color: #9ca3af; text-align: center; padding: 40px 20px;">
+                            Connect and start speaking to get responses
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Latency Info -->
+                <div style="margin-top: 15px;">
+                    <label>Latency Breakdown:</label>
+                    <div class="latency-info" id="latencyInfo">
+                        <div style="text-align: center; color: #9ca3af; padding: 20px;">
+                            Latency metrics will appear here
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Appointment Booking -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">📅</span>
+                    Appointment Booking
+                </div>
+
+                <!-- Patient Info -->
+                <div class="form-group">
+                    <label>Patient ID:</label>
+                    <input type="text" id="patientId" readonly>
+                    <small style="color: #6b7280; margin-top: 5px; display: block;">
+                        Auto-generated patient identifier
+                    </small>
+                </div>
+
+                <!-- Appointment Form -->
+                <div class="form-group">
+                    <label>Appointment Date:</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Time:</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Reason for Appointment:</label>
+                    <textarea id="appointmentReason" placeholder="e.g., General checkup, Dental cleaning..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Doctor Name (Optional):</label>
+                    <input type="text" id="doctorName" placeholder="e.g., Dr. Smith">
+                </div>
+
+                <!-- Booking Controls -->
+                <div class="controls">
+                    <button class="btn-primary" id="bookBtn" style="flex: 1;">
+                        📝 Book Appointment
+                    </button>
+                    <button class="btn-warning" id="getAppointmentsBtn" style="flex: 1;">
+                        📋 View Appointments
+                    </button>
+                    <button class="btn-danger" id="clearBtn">
+                        🗑️ Clear
+                    </button>
+                </div>
+
+                <!-- Conversation History -->
+                <div style="margin-top: 20px;">
+                    <label>Conversation History:</label>
+                    <div class="conversation-history" id="conversation">
+                        <div style="color: #9ca3af; text-align: center; padding: 40px 20px;">
+                            Start by connecting and speaking
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="card" style="margin-top: 30px;">
+            <div class="card-title">
+                <span class="icon">ℹ️</span>
+                How to Use
+            </div>
+            <div style="color: #6b7280; line-height: 1.8;">
+                <ol style="margin-left: 20px;">
+                    <li><strong>Connect:</strong> Click "Connect" to establish WebSocket connection with the server</li>
+                    <li><strong>Select Language:</strong> Choose your preferred language from the available options</li>
+                    <li><strong>Record Audio:</strong> Click "Start Recording" and speak your appointment request</li>
+                    <li><strong>Get Response:</strong> The AI will transcribe, process, and respond in the selected language</li>
+                    <li><strong>Book Appointment:</strong> Use the form to directly book appointments or describe requests via voice</li>
+                    <li><strong>View Appointments:</strong> Click "View Appointments" to see all your bookings</li>
+                </ol>
+                <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #d1d5db;">
+                    <strong>🎯 Features:</strong> Real-time voice interaction, Multi-language support, Appointment management, 
+                    Performance monitoring, Latency tracking
+                </p>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div style="text-align: center; margin-top: 30px; color: #6b7280; font-size: 13px;">
+            <p>Voice AI Agent v1.0.0 | Server: <span id="serverInfo"></span></p>
+            <p>🔐 Secure WebSocket Connection | 🌐 Multi-language Support | 📊 Real-time Latency Monitoring</p>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Display server info
+        document.getElementById('serverInfo').textContent = window.location.host || 'localhost:8000';
+    </script>
+</body>
+</html>
